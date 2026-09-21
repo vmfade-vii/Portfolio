@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfólio — sites vibecodados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #14140f;
+    --surface: #1d1d16;
+    --surface-2: #26261c;
+    --paper: #f3efe4;
+    --paper-dim: #b8b3a2;
+    --sign-yellow: #f2b705;
+    --sign-red: #e8542a;
+    --sign-teal: #3f8f83;
+    --line: #3a3a2c;
+
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  html {
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  * { box-sizing: inherit; }
+
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  body {
+    font-family: 'IBM Plex Sans', -apple-system, Segoe UI, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+
+  .wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- Header / Hero ---------- */
+
+  header {
+    padding: 72px 0 56px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--sign-yellow);
+    margin-bottom: 22px;
+  }
+
+  .kicker::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--sign-yellow);
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  h1 {
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    font-size: clamp(40px, 8vw, 72px);
+    line-height: 0.98;
+    letter-spacing: 0.2px;
+    margin: 0 0 20px;
+    max-width: 14ch;
+  }
+
+  header p {
+    font-size: 17px;
+    color: var(--paper-dim);
+    max-width: 46ch;
+    margin: 0;
+  }
+
+  header p strong {
+    color: var(--paper);
+    font-weight: 600;
+  }
+
+  /* ---------- Project cards ---------- */
+
+  main {
+    padding: 56px 0 40px;
+  }
+
+  .project {
+    position: relative;
+    border-radius: 4px;
+    padding: 36px 32px;
+    margin-bottom: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 6px solid var(--accent, var(--sign-yellow));
+    overflow: hidden;
+  }
+
+  .project + .project { margin-top: 0; }
+
+  .project-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .project-name {
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    font-size: clamp(26px, 4vw, 34px);
+    margin: 0;
+    letter-spacing: 0.3px;
+  }
+
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 3px;
+    background: var(--surface-2);
+    color: var(--accent, var(--sign-yellow));
+    border: 1px solid var(--line);
+    white-space: nowrap;
+  }
+
+  .project-desc {
+    color: var(--paper-dim);
+    font-size: 15.5px;
+    max-width: 58ch;
+    margin: 0 0 22px;
+  }
+
+  .project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    font-size: 14px;
+    color: var(--paper-dim);
+    margin-bottom: 24px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .project-meta span { color: var(--paper); }
+
+  .visit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    background: var(--accent, var(--sign-yellow));
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 15px;
+    padding: 12px 22px;
+    border-radius: 3px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .visit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 rgba(0,0,0,0.25);
+  }
+
+  .visit-btn:active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+
+  .visit-btn:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--paper);
+    outline-offset: 3px;
+  }
+
+  .url-line {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--paper-dim);
+    word-break: break-all;
+    margin-top: 10px;
+  }
+
+  /* Project-specific accents */
+  #proj-pizzaria { --accent: var(--sign-red); }
+  #proj-salao { --accent: var(--sign-teal); }
+
+  /* ---------- Footer ---------- */
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 32px 0 56px;
+    color: var(--paper-dim);
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  footer a {
+    color: var(--paper);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* ---------- Responsive ---------- */
+
+  @media (max-width: 560px) {
+    header { padding: 48px 0 40px; }
+    .project { padding: 28px 20px; }
+    main { padding: 40px 0 24px; }
+    footer { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="kicker">portfólio de projetos</div>
+    <h1>Sites que eu construo, projeto por projeto.</h1>
+    <p>Um catálogo dos sites que faço para negócios reais em <strong>Catanduva-SP</strong>, montados em conversa com IA e no ar pela Vercel.</p>
+  </header>
+
+  <main>
+
+    <section class="project" id="proj-pizzaria">
+      <div class="project-top">
+        <h2 class="project-name">Sufoco Pizzaria</h2>
+        <span class="tag">institucional</span>
+      </div>
+      <p class="project-desc">Site para uma pizzaria tradicional de Catanduva, fundada em 1977. Traz a história da casa, cardápio completo com mais de 20 sabores, dias de rodízio e pedido direto pelo WhatsApp.</p>
+      <div class="project-meta">
+        <span>Cardápio digital</span>
+        <span>Pedido via WhatsApp</span>
+        <span>Localização e horários</span>
+      </div>
+      <a class="visit-btn" href="https://site-pizzaria-sufoco.vercel.app/" target="_blank" rel="noopener">Visitar o site</a>
+      <div class="url-line">site-pizzaria-sufoco.vercel.app</div>
+    </section>
+
+    <section class="project" id="proj-salao">
+      <div class="project-top">
+        <h2 class="project-name">Maicow Bueno Concept</h2>
+        <span class="tag">salão de beleza</span>
+      </div>
+      <p class="project-desc">Site para um salão completo em Catanduva: cabelo, iluminados, maquiagem, estética e nail design. Apresenta a equipe, os serviços e agendamento direto pelo WhatsApp de cada profissional.</p>
+      <div class="project-meta">
+        <span>Agendamento por profissional</span>
+        <span>Apresentação da equipe</span>
+        <span>Localização</span>
+      </div>
+      <a class="visit-btn" href="https://maicow-bueno.vercel.app/#sobre" target="_blank" rel="noopener">Visitar o site</a>
+      <div class="url-line">maicow-bueno.vercel.app</div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>Mais projetos em breve.</span>
+    <span>Catanduva-SP</span>
+  </footer>
+</div>
+
+</body>
+</html>
